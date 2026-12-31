@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Prabaharan T. | Mechanical Engineering Academic</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dr. Prabaharan T. | Mechanical Engineering Academic">
+<meta property="og:description" content="Portfolio of Dr. Prabaharan T.: CAD/CAM, engineering design and applied research.">
+<meta name="description" content="Portfolio of Dr. Prabaharan T.: CAD/CAM, engineering design and applied research.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;background:var(--bg);color:var(--ink);overflow-x:hidden}
+:root{--bg:#fff7f1;--ink:#2b1a12;--card:#fff;--acc:#e8561f;--mute:#7a6357;--line:#f4d3c1}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+.hero>div:first-child>*{animation:rise .8s both}
+.hero>div:first-child>:nth-child(2){animation-delay:.15s}
+.hero>div:first-child>:nth-child(3){animation-delay:.3s}
+.hero>div:first-child>:nth-child(n+4){animation-delay:.45s}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+.stats .reveal:nth-child(2),.grid .reveal:nth-child(2){transition-delay:.15s}
+.stats .reveal:nth-child(3),.grid .reveal:nth-child(3){transition-delay:.3s}
+.tl .card::before{animation:pulse 2s infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 #e8561f88}to{box-shadow:0 0 0 12px #e8561f00}}
+@media(prefers-reduced-motion:reduce),print{.tl .card::before{animation:none!important}}
+@media print{#dots{display:none}}
+.wrap{max-width:1040px;margin:auto;padding:0 20px 60px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:56px 0 30px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1}
+h2{font-size:24px;margin:44px 0 16px;color:var(--acc)}
+.role{color:var(--acc);font-weight:600;margin:10px 0}
+.mute{color:var(--mute)}
+.btn{display:inline-block;margin:18px 8px 0 0;padding:10px 20px;border-radius:8px;border:2px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:600;transition:transform .2s}
+.btn:hover,.btn:focus-visible{background:var(--acc);color:var(--bg)}
+.btn:hover{transform:translateY(-3px)}
+.btn{border-radius:30px}
+.stats a.card{text-decoration:none;color:inherit}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0002}
+.card{border-radius:20px}
+.num{font-size:34px;font-weight:800;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tl{border-left:2px solid var(--acc);padding-left:22px}
+.tl .card{margin-bottom:14px;position:relative}
+.tl .card::before{content:"";position:absolute;left:-30px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+ul{padding-left:18px}
+.chips span{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;margin:0 6px 8px 0;font-size:14px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+.art{width:100%;max-width:360px;justify-self:center}
+.draw{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.spin{transform-origin:150px 150px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+.bounce{animation:bounce 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.bounce .art{display:block;margin:auto}
+@keyframes bounce{50%{transform:translateY(-26px)}}
+@media(max-width:720px){.hero,.c .wrap{grid-template-columns:1fr}.side{position:static}.titleblock{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.reveal{opacity:1;transform:none}}
+@media print{header{position:static}.reveal{opacity:1;transform:none}}
+
+header{position:sticky;top:0;z-index:9;background:#fff7f1ee;border-bottom:1px solid var(--line)}
+header nav{max-width:1040px;margin:auto;display:flex;gap:18px;padding:12px 20px;overflow-x:auto;white-space:nowrap}
+header a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+header a:hover{color:var(--acc)}
+section{scroll-margin-top:60px}
+a{color:var(--acc)}
+.photo{width:100%;aspect-ratio:4/3;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;overflow:hidden;margin-bottom:10px;position:relative;text-align:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
+.about .photo{aspect-ratio:3/4}
+footer{margin-top:50px;text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:720px){.about{grid-template-columns:1fr}.about .photo{max-width:220px}.stats{grid-template-columns:1fr}}
+.stage svg{display:block;width:100%;max-width:420px;margin:auto;user-select:none}.grid.pairs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.grid.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.pairs figcaption{font-size:13px}}.photo.soon{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;opacity:.6;cursor:default}.spinhint{margin:2px 0 6px;text-align:center;font-size:12px;opacity:.6}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tabs button{font:600 13px "Segoe UI",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.slide{display:block;cursor:zoom-in;background:var(--card);font:inherit;padding:0}
+.slide img{animation:fade .6s}
+.slide span{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}
+@keyframes fade{from{opacity:.2}}
+.wide{margin-bottom:14px}
+.story+.extra{margin-top:14px}
+.wide .slide{aspect-ratio:16/9;max-width:760px;margin:auto}
+.wide .slide img{object-fit:contain}
+#box{margin:auto;border:0;background:transparent;max-width:96vw;max-height:96vh;color:#fff;text-align:center;overflow:hidden}
+#box::backdrop{background:#000d}
+#box img{display:block;max-width:92vw;max-height:80vh;margin:auto}
+#box p{margin:8px}
+#box button{font-size:18px;background:#fff;color:#222;border:0;border-radius:20px;padding:6px 18px;margin:0 6px;cursor:pointer}
+.minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.thumb{width:72px;height:72px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in;transition:transform .2s}
+.thumb:hover,.thumb:focus-visible{transform:scale(1.35)}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+#box img{background:#fff}
+.certgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px}
+.certcard{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.certcard .peek{display:flex;gap:6px;align-items:center}
+.certcard .peek img{width:40px;height:40px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.certcard em{font-style:normal;font-size:13px;font-weight:700;color:var(--acc)}
+.certcard .more{margin-top:auto;color:var(--acc);font-weight:600;font-size:14px}
+dialog.group{margin:auto;width:min(560px,92vw);max-height:86vh;border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--ink)}
+dialog.group::backdrop{background:#0009}
+dialog.group h3{margin-top:0}
+.close{margin-top:16px;border:0;border-radius:20px;background:var(--acc);color:#fff;padding:8px 22px;cursor:pointer}
+@media(max-width:720px){.certgrid{grid-template-columns:1fr 1fr}.certcard .peek img{width:28px;height:28px}}
+@media(max-width:440px){.certgrid{grid-template-columns:1fr}}
+.certcard .head{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.certcard .count{font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:20px;padding:1px 9px;white-space:nowrap}
+.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px}
+.skill{padding:14px}
+.card{border-top:4px solid var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tool{display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif;text-align:left}
+span.tool{padding-left:10px}
+button.tool{cursor:pointer}
+button.tool:hover,button.tool:focus-visible{border-color:var(--acc);background:#fff1e9}
+.tool img{width:22px;height:22px;object-fit:contain}
+.hint{font-size:13px;margin-top:8px}
+#peek{position:fixed;z-index:20;width:220px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #0004;text-align:center;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .2s}
+#peek.on{visibility:visible;opacity:1}
+#peek img{width:100%;height:180px;object-fit:contain}
+#peek p{font-size:13px;font-weight:600}
+@media(max-width:720px){.skillgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.skillgrid{grid-template-columns:1fr;grid-auto-rows:auto}}
+/* phone fixes */
+header nav{scrollbar-width:none}
+header nav::-webkit-scrollbar{display:none}
+dialog.group form{position:sticky;bottom:-22px;background:#fff;padding:10px 0;margin:0 0 -22px}
+@media(max-width:720px){
+header nav{gap:4px;padding:2px 12px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+header nav a:last-child{margin-right:40px}
+.about .photo{margin-inline:auto}
+.tabs button,#box button,dialog.group .close{min-height:44px;min-width:44px}
+.tool{min-height:40px}
+}
+/* whole photo, with a soft copy of it filling the rest of the frame */
+.slide{position:relative;overflow:hidden;isolation:isolate}
+.slide::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(16px) brightness(.85);z-index:-1}
+.slide img,.wide .slide img{object-fit:contain}
+#box.fill img{width:92vw;height:80vh;object-fit:contain;background:none}
+.brand{display:flex;gap:18px;align-items:center}
+.brand img{flex:none;width:96px;height:auto}
+.brand p{margin:0}
+@media(max-width:440px){.brand{flex-direction:column;text-align:center}}
+.coursepair{display:grid;grid-template-columns:3fr 2fr;gap:12px}@media(max-width:760px){.coursepair{grid-template-columns:1fr}}
+.yt [hidden]{display:none!important}.yt h3{margin:0 0 6px}.yt a{display:block;text-decoration:none;color:inherit}.yt a+a{margin-top:8px;padding-top:8px;border-top:1px solid rgba(128,128,128,.3)}.yt .num{font-size:20px}.yt b{display:block}
+/* About: photo and text end at the same height */
+.about{grid-template-columns:280px 1fr;align-items:stretch}
+.about .photo{aspect-ratio:auto;height:100%;min-height:370px;margin:0}
+.about .photo img{object-position:center top}
+.story p+p{margin-top:10px}
+@media(max-width:960px){.about{grid-template-columns:1fr}.about .photo{aspect-ratio:3/4;height:auto;min-height:0;width:100%;max-width:240px;margin-inline:auto}}
+.story a{color:var(--acc);font-weight:600}
+.tabs{flex-wrap:nowrap;gap:8px}
+.tabs button{width:44px;height:44px;min-width:0;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero .post{font-weight:600;margin:2px 0 6px}
+.interests ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}
+.interests li{border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:14px}
+.interests{margin-bottom:14px}
+.pub{display:flex;gap:18px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}
+.pub>div{flex:1;min-width:200px}
+a.pub{color:inherit;text-decoration:none}
+.cites{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div id="peek" aria-hidden="true"><img alt=""><p></p></div>
+<dialog id="box" aria-label="Photo viewer"><img alt=""><p></p><button type="button" data-d="-1" aria-label="Previous photo">&#8249;</button><button type="button" data-d="0">Close</button><button type="button" data-d="1" aria-label="Next photo">&#8250;</button></dialog>
+<header><nav aria-label="Sections"><a href="#top">Home</a><a href="#about">About</a><a href="#exp">Experience</a><a href="#edu">Education</a><a href="#projects">Research</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#courses">Courses</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></header>
+<main class="wrap" id="top"></main>
+<!-- a fresh copy every visit, so saves from admin.html show without the 10-minute browser cache -->
+<script>document.write('<script src="content.js?t='+Date.now()+'"><\/script>')</script>
+<script>
+const $=(t,a)=>a.map(t).join("");
+// All text and photo lists live in content.js (edit them with admin.html).
+const esc=v=>typeof v==="string"?v.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"):Array.isArray(v)?v.map(esc):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,esc(x)])):v;
+const DATA=esc(window.SITE),HEAD=DATA.headings,LINKS=DATA.links;
+const PROJ=DATA.projects.filter(p=>p.show!==false); // a project shows only when "Show on website" is ticked
+const card=(h,p)=>`<div class="card reveal"><b>${h}</b><div class="mute">${p}</div></div>`;
+const sec=(id,title,html)=>`<section id="${id}"><h2>${title}</h2>${html}</section>`;
+const photo=(file,label)=>`<div class="photo">${label}<img src="${file}" alt="${label}" onerror="this.remove()"></div>`;
+// sections the user added in the editor; they appear above Contact
+const EXTRA=(DATA.sections||[]).filter(s=>s.show!==false&&s.title);
+// picture sets: 0 is the top slideshow, then the gallery folders, then the added sections
+const SETS=[DATA.gallery.highlights,...DATA.gallery.folders.map(f=>f.photos),...EXTRA.map(s=>s.photos||[]),...PROJ.map(p=>p.photos||[])],COUNTS=SETS.map(a=>a.length);
+const pic=(g,i)=>SETS[g][i-1];
+const show=(g,label)=>!COUNTS[g]?`<div class="photo soon">Photos coming soon</div>`:`<button type="button" class="photo slide" data-g="${g}" data-i="1" style="--bg:url('${pic(g,1)}')" aria-label="Enlarge photo: ${label}"><img src="${pic(g,1)}" alt="${label}" loading="lazy"><span>1 / ${COUNTS[g]}</span></button>`;
+const ALL=window.SITE.certifications.flatMap(c=>c.certificates),CERTS=ALL.map(c=>c.name);
+const link=(u,t)=>u?`<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`:"";
+
+const gear=`<div class="stage"><svg id="stage" viewBox="0 0 320 280" role="img" aria-label="Animation: photogrammetry strain measurement, deep drawing, friction stir welding, a GD&T engineering drawing and CAD design"></svg><p class="spinhint">&#8635; Drag to rotate 360°</p><div class="tabs">${[["Photogrammetry strain measurement","M2 4h7v5H2zM15 4h7v5h-7zM6 9l6 8M18 9l-6 8M3 21c3-6 15-6 18 0"],["Deep drawing","M9 2h6v10a3 3 0 0 1-6 0zM2 12h4v3c0 8 12 8 12 0v-3h4"],["Friction stir welding","M9 2h6v7H9zM7 9h10M11 9v7h2V9M2 17h20v4H2zM12 17v4"],["GD&T engineering drawing","M4 3h16v18H4zM8 8h8M8 12h8M8 16h4"],["CAD design","M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"]].map(([t,d],i)=>`<button type="button" data-s="${i}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</div></div>`;
+
+const YT=DATA.youtube,HERO=DATA.hero;
+const linked=p=>p.replace(/Cad Cam Tamil/g,`<a href="${LINKS.website}" target="_blank" rel="noopener">Cad Cam Tamil</a>`);
+let c0=0;const CFIRST=DATA.certifications.map(c=>{const n=c0;c0+=c.certificates.length;return n});
+document.getElementById("top").innerHTML=
+`<div class="hero"><div><h1>${HERO.name}</h1><p class="role">${HERO.headline}</p><p class="post">${HERO.position}</p><p class="mute">${HERO.summary}</p><a class="btn" href="#exp">${HERO.buttonExperience}</a><a class="btn" href="#contact">${HERO.buttonContact}</a>${HERO.cv?`<a class="btn" href="${HERO.cv}" download>${HERO.buttonCV}</a>`:""}</div>${gear}</div>
+<div class="stats">${$(n=>`<div class="card reveal"><div class="num"><span data-n="${+n.number||0}">0</span>${n.suffix}</div><div class="mute">${n.label}</div></div>`,DATA.numbers.filter(n=>n.show!==false))}</div>`
++sec("about",HEAD.about,`<div class="about">${photo(DATA.about.image,"Profile photo")}<div class="card reveal story">${$(p=>`<p>${linked(p)}</p>`,DATA.about.paragraphs)}<p class="mute">${DATA.about.languages}</p></div></div>`)
++sec("exp",HEAD.experience,`<div class="tl">${$(e=>`<div class="card reveal"><b>${e.role}</b> <span class="mute">· ${e.dates}</span><div class="role">${e.place}</div><ul>${$(x=>`<li>${x}</li>`,e.points)}</ul></div>`,DATA.experience)}</div>`)
++sec("edu",HEAD.education,`<div class="grid">${$(e=>card(e.degree,e.college),DATA.education)}</div>`)
++sec("projects",HEAD.research,`<div class="card reveal interests"><b>${DATA.research.title}</b><ul>${$(x=>`<li>${x}</li>`,DATA.research.interests)}</ul></div><p class="card reveal">${DATA.research.note}</p>${link(LINKS.orcid,"ORCID profile")}${link(LINKS.scholar,"Google Scholar")}<div id="pubs"></div>`)
++sec("skills",HEAD.skills,`<div class="skillgrid">${$(g=>`<div class="card reveal skill"><b>${g.title}</b><div class="tools">${$(x=>x.image?`<button type="button" class="tool" data-pic="${x.image}" data-name="${x.name}"><img src="${x.image}" alt="" loading="lazy">${x.name}</button>`:`<span class="tool">${x.name}</span>`,g.tools)}</div></div>`,DATA.skills)}</div><p class="mute hint">${DATA.skillsHint}</p>`)
++sec("certs",HEAD.certifications,`<div class="certgrid">${DATA.certifications.map((c,k)=>{const n=c.certificates.length;return `<button type="button" class="card reveal certcard" data-g="${k}" aria-haspopup="dialog"><span class="head"><b>${c.title}</b><span class="count">${c.items.length} &rsaquo;</span></span><span class="peek">${c.certificates.slice(0,4).map(x=>`<img src="${x.image}" alt="" loading="lazy">`).join("")}${n>4?`<em>+${n-4}</em>`:""}</span></button>`}).join("")}</div>${link(LINKS.credly,"Verify badges on Credly")}${DATA.certifications.map((c,k)=>`<dialog class="group" aria-label="${c.title}"><h3>${c.title}</h3><ul>${$(x=>`<li>${x}</li>`,c.items)}</ul><div class="minis">${c.certificates.map((x,j)=>`<button type="button" class="thumb" data-c="${CFIRST[k]+j}" title="${x.name}" aria-label="Enlarge certificate: ${x.name}"><img src="${x.image}" alt="${x.name}" loading="lazy"></button>`).join("")}</div><form method="dialog"><button class="close">Close</button></form></dialog>`).join("")}`)
++(PROJ.length?sec("work",HEAD.projects,`<div class="grid">${PROJ.map((p,i)=>{const g=1+DATA.gallery.folders.length+EXTRA.length+i;return card(p.title,[[p.role,p.funder,p.period].filter(Boolean).join(" · "),p.description,/^https?:/.test(p.web||"")?`<a href="${p.web}" target="_blank" rel="noopener">Project page</a>`:""].filter(Boolean).join("<br>")+(COUNTS[g]?`<div class="extra">${show(g,p.title)}</div>`:""))}).join("")}</div>`):"")
++sec("courses",HEAD.courses,`<div class="coursepair"><div class="card reveal brand"><a href="${LINKS.website}" target="_blank" rel="noopener"><img src="${YT.logo}" alt="Cad Cam Tamil logo" width="96" height="90"></a><p>${DATA.courses.text.replace("{subscribers}",`<span id="subs-text">${YT.subscribers}</span>`).replace("{videos}",`<span id="vids-text">${YT.videos}</span>`)}</p></div><div class="card reveal yt"><h3>YouTube</h3><a href="${LINKS.website}" target="_blank" rel="noopener"><b>${YT.tamilLabel}</b><span class="mute"><span class="num" id="subs-ta">${YT.subscribers}</span> subscribers<span id="vids-ta"></span></span></a><a href="${LINKS.youtubeEnglish}" target="_blank" rel="noopener" id="subs-en-card" hidden><b>${YT.englishLabel}</b><span class="mute"><span class="num" id="subs-en"></span> subscribers<span id="vids-en"></span></span></a></div></div>${link(LINKS.youtubeTamil,"YouTube: Tamil")}${link(LINKS.youtubeEnglish,"YouTube: English")}${link(LINKS.udemy,"Udemy")}${link(LINKS.website,"Cad Cam Tamil")}`)
++(SETS[0].length||DATA.gallery.folders.length?sec("gallery",HEAD.gallery,`<div class="card reveal wide">${show(0,"Highlights")}</div><div class="grid pairs">${DATA.gallery.folders.map((f,i)=>`<figure class="card reveal">${show(i+1,f.title)}<figcaption>${f.title}</figcaption></figure>`).join("")}</div>`):"")
++EXTRA.map((s,i)=>{const text=(s.paragraphs||[]).filter(p=>p.trim()),g=1+DATA.gallery.folders.length+i;
+ return sec("extra-"+(i+1),s.title,(text.length?`<div class="card reveal story">${$(p=>`<p>${linked(p)}</p>`,text)}</div>`:"")+(COUNTS[g]?`<div class="card reveal wide extra">${show(g,s.title)}</div>`:""))}).join("")
++sec("contact",HEAD.contact,`<p class="card reveal">${DATA.contact.text}<br><a href="mailto:${DATA.contact.email}">${DATA.contact.email}</a><br><span class="mute">${DATA.contact.location}</span></p>${DATA.contact.showMeeting!==false?link(LINKS.meeting,"Request a meeting"):""}${link(LINKS.linkedin,"LinkedIn")}`)
++`<footer>© ${new Date().getFullYear()} ${DATA.footer}</footer>`;
+if(!document.getElementById("gallery"))document.querySelector('nav a[href="#gallery"]').remove();
+for(const[id,k]of[["exp","experience"],["skills","skills"],["certs","certifications"],["edu","education"],["projects","research"],["courses","courses"],["gallery","gallery"],["contact","contact"]]){const a=document.querySelector(`nav a[href="#${id}"]`);if(a)a.innerHTML=HEAD[k]}
+
+// publications: papers come from ORCID, citation counts and authors from Crossref (by DOI),
+// and anything typed in the editor adds to or overrides them. Nothing is shown while there are no papers.
+async function publications(orcid){
+  const P=window.SITE.publications;
+  if(!P||P.show===false)return;
+  const norm=t=>String(t||"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+  const doiOf=t=>(String(t||"").match(/10\.\d{4,9}\/\S+/)||[""])[0].toLowerCase();
+  const get=async u=>{const r=await fetch(u,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error(r.status);return r.json()};
+  let list=[];
+  if(P.auto!==false&&orcid)try{
+    list=((await get(`https://pub.orcid.org/v3.0/${orcid}/works`)).group||[]).map(g=>{
+      const w=g["work-summary"][0],doi=doiOf((g["external-ids"]?.["external-id"]||[]).find(i=>i["external-id-type"]==="doi")?.["external-id-value"]);
+      return {year:w["publication-date"]?.year?.value||"",title:w.title?.title?.value||"",journal:w["journal-title"]?.value||"",doi,link:doi?"https://doi.org/"+doi:w.url?.value||""}});
+  }catch(e){}
+  for(const m of P.papers||[]){
+    const doi=doiOf(m.link),old=list.find(x=>(doi&&x.doi===doi)||(norm(m.title)&&norm(x.title)===norm(m.title)));
+    const typed=Object.fromEntries(Object.entries(m).filter(([,v])=>v!==""));
+    if(doi)typed.doi=doi;
+    if(old)Object.assign(old,typed);else list.push(typed);
+  }
+  list=list.filter(x=>!x.hide&&x.title);
+  await Promise.all(list.filter(x=>x.doi).map(async x=>{try{
+    const w=(await get("https://api.crossref.org/works/"+encodeURIComponent(x.doi))).message;
+    x.authors||=(w.author||[]).map(a=>[a.given,a.family].filter(Boolean).join(" ")||a.name).join(", ");
+    x.journal||=(w["container-title"]||[])[0]||"";
+    x.citations||=w["is-referenced-by-count"];
+  }catch(e){}}));
+  if(!list.length)return;
+  list.sort((a,b)=>(+b.year||0)-(+a.year||0));
+  document.getElementById("pubs").innerHTML=`<h3>${esc(P.title||"Publications")}</h3>`+$(x=>{
+    const t=esc(String(x.title)),url=/^https?:\/\//i.test(x.link||"")?esc(x.link):"",by=[x.authors,x.journal].filter(Boolean).map(v=>esc(String(v))).join(" · ");
+    return `<${url?`a href="${url}" target="_blank" rel="noopener"`:"div"} class="card pub"><b class="role">${esc(String(x.year||""))}</b><div><b>${t}</b><div class="mute">${by}</div></div>${+x.citations>0?`<span class="cites">${+x.citations} citation${+x.citations>1?"s":""}</span>`:""}</${url?"a":"div"}>`},list);
+}
+publications((LINKS.orcid||"").match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/)?.[0]);
+
+// put the sections and their menu links in the order chosen in the editor ("extra" = sections added there)
+{
+  const main=document.getElementById("top"),end=main.querySelector("footer"),nav=document.querySelector("header nav");
+  const all=["about","exp","edu","projects","skills","certs","work","courses","gallery","extra","contact"];
+  const saved=(window.SITE.order||[]).filter(id=>all.includes(id));
+  for(const id of [...saved,...all.filter(id=>!saved.includes(id))]){
+    const q=id==="extra"?'[id^="extra-"]':"#"+id;
+    main.querySelectorAll("section"+q).forEach(s=>main.insertBefore(s,end));
+    nav.querySelectorAll(id==="extra"?'a[href^="#extra-"]':`a[href="#${id}"]`).forEach(a=>nav.append(a));
+  }
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("on");io.unobserve(e.target);
+ e.target.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1200));el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}));
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+// gallery: each frame changes by itself while on screen; click to enlarge
+const box=document.getElementById("box"),big=box.querySelector("img"),slides=[...document.querySelectorAll(".slide")];
+let cur=null,onscreen=new Set();
+function go(el,i){const g=+el.dataset.g,n=COUNTS[g];i=(i-1+n)%n+1;el.dataset.i=i;
+ const img=el.querySelector("img"),next=img.cloneNode();next.loading="eager";next.src=pic(g,i);
+ next.decode().catch(()=>{}).then(()=>{if(+el.dataset.i===i){el.querySelector("img").replaceWith(next);el.style.setProperty("--bg",`url('${pic(g,i)}')`);el.querySelector("span").textContent=i+" / "+n}})}
+const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?onscreen.add(e.target):onscreen.delete(e.target)));
+slides.forEach(el=>see.observe(el));
+let tick=0;setInterval(()=>{tick++;if(box.open||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ slides.forEach((el,k)=>{if(onscreen.has(el)&&(tick+k)%4===0&&!el.matches(":hover"))go(el,+el.dataset.i+1)})},900);
+const thumbs=[...document.querySelectorAll(".thumb")];
+thumbs.forEach(el=>el.onclick=()=>{cur=el;view();box.showModal()});
+// skills: show the tool's picture beside it
+const peek=document.getElementById("peek");
+function showPic(el){peek.querySelector("img").src=el.dataset.pic;peek.querySelector("p").textContent=el.dataset.name;peek.classList.add("on");
+ const r=el.getBoundingClientRect(),w=peek.offsetWidth,h=228;
+ peek.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";peek.style.top=(r.top-h-8>50?r.top-h-8:r.bottom+8)+"px"}
+const hidePic=()=>peek.classList.remove("on");
+document.querySelectorAll("button.tool").forEach(el=>{el.onpointerenter=e=>{if(e.pointerType==="mouse")showPic(el)};el.onpointerleave=e=>{if(e.pointerType==="mouse")hidePic()};el.onfocus=el.onclick=()=>showPic(el);el.onblur=hidePic});
+addEventListener("scroll",hidePic,{passive:true});addEventListener("keydown",e=>{if(e.key==="Escape")hidePic()});
+EXTRA.forEach((s,i)=>document.querySelector('nav a[href="#contact"]').insertAdjacentHTML("beforebegin",`<a href="#extra-${i+1}">${s.title}</a>`));
+// menu link for Projects, and live YouTube counts (subscribers.json is refreshed by GitHub)
+if(PROJ.length)document.querySelector('nav a[href="#edu"]').insertAdjacentHTML("afterend",`<a href="#work">${HEAD.projects}</a>`);
+const short=n=>new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(n);
+fetch("subscribers.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+ const set=(id,v)=>document.getElementById(id).textContent=v,num=n=>n.toLocaleString("en");
+ // one card, a row for each channel; the Courses text shows the two added together
+ const subs=(d.tamil||0)+(d.english||0),vids=(d.tamilVideos||0)+(d.englishVideos||0);
+ if(d.tamil>0){set("subs-ta",short(d.tamil));set("subs-text",short(subs))}
+ if(d.tamilVideos>0){set("vids-ta"," · "+num(d.tamilVideos)+" videos");set("vids-text",num(vids))}
+ if(d.englishVideos>0)set("vids-en"," · "+num(d.englishVideos)+" videos");
+ if(d.english>0){set("subs-en",short(d.english));document.getElementById("subs-en-card").hidden=false}}).catch(()=>{});
+const groups=[...document.querySelectorAll("dialog.group")];
+document.querySelectorAll(".certcard").forEach(el=>el.onclick=()=>groups[+el.dataset.g].showModal());
+groups.forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+function view(){box.classList.toggle("fill",!cur.classList.contains("thumb"));if(cur.classList.contains("thumb")){const i=+cur.dataset.c;big.src=ALL[i].image;big.alt=CERTS[i];box.querySelector("p").textContent=CERTS[i]+" ("+(i+1)+" / "+CERTS.length+")";return}const g=+cur.dataset.g,i=+cur.dataset.i;big.src=pic(g,i);big.alt=cur.querySelector("img").alt;box.querySelector("p").textContent=big.alt+" ("+i+" / "+COUNTS[g]+")"}
+function step(d){if(cur.classList.contains("thumb"))cur=thumbs[(+cur.dataset.c+d+CERTS.length)%CERTS.length];else go(cur,+cur.dataset.i+d);view()}
+slides.forEach(el=>el.onclick=()=>{cur=el;view();box.showModal()});
+box.onclick=e=>{const d=e.target.dataset.d;if(d==="0"||e.target===box)box.close();else if(d)step(+d)};
+box.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+let sx=null;big.addEventListener("pointerdown",e=>{sx=e.clientX});big.addEventListener("pointerup",e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)step(e.clientX<sx?1:-1);sx=null});
+big.draggable=false;big.style.touchAction="pan-y";
+
+// hero: milling, turning, waterjet, laser, 3D printing and CAD drawing take turns
+const stage=document.getElementById("stage"),tabs=[...document.querySelectorAll(".tabs button")];
+const C="var(--acc)",ink="#2b1a12",line=(d,w=2,c=C,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const clamp=v=>Math.max(0,Math.min(1,v)),ease01=v=>v*v*(3-2*v);
+// tiny 3D: y is up; every scene can be turned a full circle and tilted
+const cam={a:0,b:0,cy:135,z:1};
+const look=(a,b,cy,z=1)=>{cam.z=z;cam.a=a+orbit.turn;cam.b=Math.max(.2,Math.min(1.4,b+orbit.tilt));cam.cy=cy};
+const rot=(x,y,z)=>{const c=Math.cos(cam.a),s=Math.sin(cam.a),X=x*c+z*s,Z=z*c-x*s,d=Math.cos(cam.b),e=Math.sin(cam.b);return[X,y*d-Z*e,y*e+Z*d]};
+const P=(x,y,z)=>{const r=rot(x,y,z);return[160+r[0]*cam.z,cam.cy-r[1]*cam.z]};
+const depth=(x,y,z)=>rot(x,y,z)[2];
+const pts=v=>v.map(q=>P(...q).map(n=>n.toFixed(1)).join(",")).join(" ");
+const face=(v,n,c,x="")=>{const r=rot(...n);if(r[2]<=.001)return"";const l=.55+.5*Math.max(0,-.4*r[0]+.6*r[1]+.7*r[2]);
+ const col=`rgb(${c.map(k=>Math.min(255,Math.round(k*l)))})`;return`<polygon points="${pts(v)}" fill="${col}" stroke="${col}" stroke-width=".6" stroke-linejoin="round" ${x}/>`};
+const block3=(a,b,c,d,e,f,col,x="")=>face([[a,d,e],[b,d,e],[b,d,f],[a,d,f]],[0,1,0],col,x)+face([[a,c,e],[b,c,e],[b,c,f],[a,c,f]],[0,-1,0],col,x)
+ +face([[a,c,f],[b,c,f],[b,d,f],[a,d,f]],[0,0,1],col,x)+face([[a,c,e],[b,c,e],[b,d,e],[a,d,e]],[0,0,-1],col,x)
+ +face([[b,c,e],[b,c,f],[b,d,f],[b,d,e]],[1,0,0],col,x)+face([[a,c,e],[a,c,f],[a,d,f],[a,d,e]],[-1,0,0],col,x);
+// cylinder along "x" or "y", starting at (x,y,z)
+const cyl=(ax,x,y,z,r,len,col,N=24)=>{const at=(i,t)=>{const g=i*2*Math.PI/N,c=Math.cos(g)*r,s=Math.sin(g)*r;return ax==="x"?[x+t,y+c,z+s]:[x+c,y+t,z+s]};
+ let out="";for(let i=0;i<N;i++){const g=(i+.5)*2*Math.PI/N,n=ax==="x"?[0,Math.cos(g),Math.sin(g)]:[Math.cos(g),0,Math.sin(g)];out+=face([at(i,0),at(i+1,0),at(i+1,len),at(i,len)],n,col)}
+ const ring=t=>[...Array(N).keys()].map(i=>at(i,t)),u=ax==="x"?[1,0,0]:[0,1,0];
+ return out+face(ring(len),u,col)+face(ring(0),u.map(v=>-v),col)};
+const line3=(v,w,c,x="")=>line("M"+v.map(q=>P(...q).map(n=>n.toFixed(1)).join(" ")).join("L"),w,c,`stroke-linecap="round" stroke-linejoin="round" ${x}`);
+// flat artwork (u,v) laid on the horizontal surface at height y, with (u0,v0) at the middle
+const onTop=(y,u0,v0,inner)=>{const o=P(-u0,y,-v0),a=P(1-u0,y,-v0),b=P(-u0,y,1-v0);return`<g transform="matrix(${a[0]-o[0]} ${a[1]-o[1]} ${b[0]-o[0]} ${b[1]-o[1]} ${o[0]} ${o[1]})">${inner}</g>`};
+const label=t=>`<text x="40" y="268" font-size="13" fill="${ink}">${t}</text>`;
+const STEEL=[196,202,210],DARK=[70,60,56],TOOL=[150,158,168],ORANGE=[232,86,31],BRASS=[240,190,60],FRAME=[122,99,87];
+// surface patches, lit from whichever side faces the viewer, painted back to front
+const patch=(v,c,x="")=>{const a=[0,1,2].map(i=>v[2][i]-v[0][i]),b=[0,1,2].map(i=>v[3][i]-v[1][i]);
+ let n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];const l=Math.hypot(...n)||1;n=n.map(k=>k/l);
+ if(rot(...n)[2]<0)n=n.map(k=>-k);
+ return[v.reduce((s,q)=>s+depth(...q),0)/v.length,face(v,n,c,x)]};
+const paint=list=>list.sort((a,b)=>a[0]-b[0]).map(q=>q[1]).join("");
+// strain colour map: blue (low) through green and yellow to red (high)
+const HEAT=[[40,90,220],[30,180,200],[70,190,80],[245,205,50],[225,50,30]];
+const heat=v=>{const t=clamp(v)*4,i=Math.min(3,Math.floor(t)),f=t-i;return HEAT[i].map((k,j)=>k+(HEAT[i+1][j]-k)*f)};
+const rgb=c=>`rgb(${c.map(Math.round)})`;
+const colourBar=max=>[0,1,2,3,4].map(i=>`<rect x="292" y="${150-i*18}" width="12" height="18" fill="${rgb(HEAT[i])}"/>`).join("")
+ +`<g font-size="11" fill="${ink}" text-anchor="end"><text x="288" y="90">${max}%</text><text x="288" y="168">0</text></g>`;
+const scenes=[
+ // photogrammetry: two cameras read a speckled curved sheet, then the strain map appears
+ p=>{look(-.25,.62,158,.95);const R=95,H=42,NR=6,NS=24,scan=clamp((p-.12)/.66),front=-R+2*R*scan;
+  const y=r=>-30+H*(1-(r/R)**2),at=(i,k)=>{const r=R*i/NR,g=k*2*Math.PI/NS;return[r*Math.cos(g),y(r),r*Math.sin(g)]};
+  const mesh=[];
+  for(let i=0;i<NR;i++)for(let k=0;k<NS;k++){const v=[at(i,k),at(i+1,k),at(i+1,k+1),at(i,k+1)],x=(v[0][0]+v[2][0])/2,r=R*(i+.5)/NR;
+   mesh.push(patch(v,x<front?heat(.12+.88*Math.sin(Math.PI*Math.min(1,r/R*.82))*(.9+.1*Math.cos(k*Math.PI/6))):[200,204,210]))}
+  let s=block3(-118,118,-52,-32,-105,105,DARK)+paint(mesh);
+  // speckle pattern
+  for(let j=1;j<130;j++){const r=R*.96*Math.sqrt(j/130),g=j*2.39996,q=P(r*Math.cos(g),y(r)+.5,r*Math.sin(g));s+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${j%3?1.3:2}" fill="#1c100b"/>`}
+  const fx=Math.max(-R,Math.min(R,front));
+  for(const side of [-1,1]){const cx=side*92,cyy=112;
+   if(p<.8){const w=Math.sqrt(Math.max(0,R*R-fx*fx));
+    s+=line3([[cx,cyy-10,0],[fx,y(Math.abs(fx)),-w*.55]],.9,C,'opacity=".7"')+line3([[cx,cyy-10,0],[fx,y(Math.abs(fx)),w*.55]],.9,C,'opacity=".7"')}
+   s+=block3(cx-17,cx+17,cyy,cyy+24,-13,13,FRAME)+cyl("y",cx,cyy-11,0,8,11,DARK,14)}
+  s+=line3([[-92,136,0],[92,136,0]],5,"#9aa3ad");
+  if(p>.8)s+=colourBar("18");
+  return s+label(p<.12?"Speckle pattern applied":p<.8?`Stereo image correlation  ${Math.round(scan*100)}%`:"Strain map on curved surface")},
+ // deep drawing: the punch pulls a flat blank into a cup, coloured by how much it has stretched
+ p=>{look(-.3,.36,128,1.05);const d=clamp((p-.08)/.7),depthMm=62*d,N=22,Rp=44;
+  // the profile keeps its length, so the flange pulls in as the cup gets deeper
+  const flange=Rp+Math.max(10,56-depthMm*.72),prof=[[0,-depthMm],[Rp*.5,-depthMm],[Rp*.82,-depthMm],[Rp,-depthMm+Math.min(6,depthMm)],[Rp+1,-depthMm*.5],[Rp+3,0],[(Rp+3+flange)/2,0],[flange,0]];
+  const at=(i,k)=>{const g=Math.PI+k*Math.PI/N;return[prof[i][0]*Math.cos(g),prof[i][1],prof[i][0]*Math.sin(g)]};
+  const strain=[.25,.4,.75,1,.6,.45,.25];
+  const mesh=[];
+  for(let i=0;i<prof.length-1;i++)for(let k=0;k<N;k++)mesh.push(patch([at(i,k),at(i+1,k),at(i+1,k+1),at(i,k+1)],d<.02?[196,202,210]:heat(strain[i]*d)));
+  // punch: comes down, then lifts away to show the finished part
+  const up=ease01(clamp((p-.82)/.16)),tip=8-depthMm-(depthMm?8:0)+80*up+(p<.08?30*(1-p/.08):0);
+  const punch=cyl("y",0,tip,0,Rp-4,26,TOOL,20)+cyl("y",0,tip+26,0,16,104-tip>60?60:40,STEEL,14);
+  const die=[-1,1].map(m=>block3(Math.min(m*(Rp+7),m*112),Math.max(m*(Rp+7),m*112),-78,-4,-56,0,STEEL)).join("");
+  let s=block3(-118,118,-92,-80,-60,20,DARK)+die+paint(mesh)+punch;
+  if(d>.05)s+=colourBar("32");
+  return s+label(p<.08?"Flat blank on the die":p<.78?`Deep drawing   depth ${depthMm.toFixed(1)} mm`:"Deformation measured by image processing")},
+ // friction stir welding: a spinning tool travels along the joint between two plates
+ p=>{look(-.5,.66,150,.92);const run=clamp((p-.14)/.7),x=-95+190*run,dip=clamp(p/.14),lift=clamp((p-.86)/.14),spin=p*260;
+  const ty=30-32*dip+44*lift;
+  let s=block3(-130,130,-44,-18,-80,80,DARK)+block3(-118,118,-18,0,-62,-.8,STEEL)+block3(-118,118,-18,0,.8,62,[176,183,192]);
+  s+=line3([[-118,.3,0],[118,.3,0]],1.6,"#3f464e");
+  if(dip>=1){s+=onTop(.4,0,0,`<rect x="-95" y="-15" width="${x+95}" height="30" rx="12" fill="#8b939c"/>`);
+   for(let a=-92;a<x;a+=7){const v=[];for(let j=0;j<=8;j++){const g=-1.25+j*.3125;v.push([a-10+14*Math.cos(g),.8,14*Math.sin(g)])}s+=line3(v,1.3,"#e3e7eb")}
+   for(let k=0;k<6;k++){const hot=x-k*11;if(hot>-95&&p<.9){const q=P(hot,1,0);s+=`<ellipse cx="${q[0]}" cy="${q[1]}" rx="${15-k*1.5}" ry="${8-k}" fill="${k<2?"#ff5a1f":"#ff9a3d"}" opacity="${.5-k*.07}"/>`}}}
+  s+=cyl("y",x,ty-6,0,6,9,TOOL,12)+cyl("y",x,ty+3,0,17,12,STEEL,20);
+  for(let k=0;k<3;k++){const g=spin+k*2.094;if(depth(Math.cos(g),0,Math.sin(g))>0)s+=line3([[x+17.2*Math.cos(g),ty+4,17.2*Math.sin(g)],[x+17.2*Math.cos(g),ty+14,17.2*Math.sin(g)]],2.2,"#3f464e")}
+  s+=cyl("y",x,ty+15,0,11,30,DARK,16)+block3(x-20,x+20,ty+45,ty+70,-18,18,FRAME);
+  return s+label(p<.14?"Plunge: tool pin enters the joint":p<.84?`FSW  1200 rpm  40 mm/min   X${(x+95).toFixed(0)}`:"Solid-state weld complete")},
+ // engineering drawing: two views, then dimensions, then GD&T symbols, on a sheet that can be turned
+ p=>{look(-.12,1.12,132,1.04);const step=(a,b)=>clamp((p-a)/(b-a));
+  const views=step(0,.34),dims=step(.36,.6),gdt=step(.64,.84);
+  const pen=(d,t,w=1.6,c=ink)=>t>0?line(d,w,c,`pathLength="1" stroke-dasharray="${t} 1"`):"";
+  const ring=(x,y,r)=>`M${x+r} ${y}a${r} ${r} 0 1 1 ${-2*r} 0a${r} ${r} 0 1 1 ${2*r} 0`;
+  const txt=(x,y,t,o,c=ink,s=10)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" opacity="${o}" text-anchor="middle">${t}</text>`;
+  let d=`<path d="M8 8H262V182H8Z" fill="none" stroke="${ink}" stroke-width="1"/>`;
+  // front view
+  d+=pen(ring(78,84,48),views,2)+pen(ring(78,84,21),views)+pen(ring(78,84,11),views);
+  for(let i=0;i<6;i++){const g=i*Math.PI/3;d+=pen(ring(+(78+34*Math.cos(g)).toFixed(1),+(84+34*Math.sin(g)).toFixed(1),5.5),views)}
+  // side view
+  d+=pen("M172 36H186V132H172ZM186 63H206V105H186Z",views,2);
+  if(views>=1)d+=line("M22 84H134M78 28V140M164 84H214",.7,ink,'stroke-dasharray="9 3 2 3"')+line("M172 73H206M172 95H206",.9,ink,'stroke-dasharray="4 3"');
+  // dimensions
+  d+=pen("M30 84V150M126 84V150M30 146H126",dims,.8)+txt(78,143,"Ø96",dims)
+   +pen("M172 132V152M206 105V152M172 148H206",dims,.8)+txt(189,161,"34",dims)
+   +pen("M107 67L130 30H152",dims,.8)+txt(141,26,"6×Ø11",dims);
+  // datum and feature control frames
+  d+=pen("M172 120H160M160 113V127",gdt,1,C)+pen("M146 112H160V126H146Z",gdt,1,C)+txt(153,123,"A",gdt,C)
+   +pen("M152 30L164 22M164 15H232V29H164ZM182 15V29M212 15V29",gdt,1,C)+txt(173,26,"⌖",gdt,C,12)+txt(197,26,"Ø0.2",gdt,C)+txt(222,26,"A",gdt,C)+pen("M206 70H216M216 63H254V77H216ZM234 63V77",gdt,1,C)+txt(225,74,"⟂",gdt,C,11)+txt(244,74,"0.1",gdt,C);
+  // title block
+  d+=`<path d="M160 164H262M160 164V182" fill="none" stroke="${ink}" stroke-width="1"/>`+txt(211,176,"FLANGE · ASME Y14.5",1,ink,8);
+  const s=block3(-138,138,-9,0,-98,98,[244,240,232])+onTop(0,135,95,d);
+  return s+label(p<.36?"Orthographic views":p<.64?"Dimensioning":p<.86?"GD&T: datum, position, perpendicularity":"Drawing ready for manufacture")},
+ // CAD: sketch, tilt to 3D, extrude the flange and boss, pattern the holes, then render and turn
+ p=>{const step=(a,b)=>clamp((p-a)/(b-a)),ease=v=>v*v*(3-2*v);
+  const tilt=ease(step(.28,.42)),h0=22*ease(step(.42,.55)),bh0=34*ease(step(.55,.68)),holes=step(.68,.82),spin=ease(step(.82,1));
+  const X=180,k=Math.max(.25,Math.min(1,1-.5*tilt+orbit.tilt)),cy=135+28*tilt,turn=spin*Math.PI*2+orbit.turn,up=Math.sqrt(1-k*k)/.866,h=h0*up,bh=bh0*up;
+  const oval=(x,y,r,fill,x2="")=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*k}" fill="${fill}" stroke="${ink}" stroke-width="1.2" ${x2}/>`;
+  const wall=(r,y0,y1)=>`<path d="M${X-r} ${y0}A${r} ${r*k} 0 0 0 ${X+r} ${y0}V${y1}A${r} ${r*k} 0 0 1 ${X-r} ${y1}Z" fill="url(#cyl)" stroke="${ink}" stroke-width="1.2"/>`;
+  const at=(i,r,y)=>[X+r*Math.cos(i*Math.PI/3+turn),y+r*k*Math.sin(i*Math.PI/3+turn)];
+  let s=`<defs><linearGradient id="cyl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7d5a4c"/><stop offset=".3" stop-color="#ffb27a"/><stop offset=".65" stop-color="#e8561f"/><stop offset="1" stop-color="#8f300a"/></linearGradient><linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd9bd"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>`;
+  if(p<.42){const d=step(0,.2),fade=1-tilt,draw=`pathLength="1" stroke-dasharray="${d} 1"`;
+   const ring=(x,y,r)=>`M${x+r} ${y}a${r} ${r*k} 0 1 1 ${-2*r} 0a${r} ${r*k} 0 1 1 ${2*r} 0`;
+   if(!h){s+=line(`M${X-94} ${cy}H${X+94}M${X} ${cy-94*k}V${cy+94*k}`,.8,ink,'stroke-dasharray="10 3 2 3" opacity=".5"')
+     +line(ring(X,cy,58),.8,ink,'stroke-dasharray="4 3" opacity=".6"')+line(ring(X,cy,80),2,C,draw)+line(ring(X,cy,34),2,C,draw)+line(ring(X,cy,18),2,C,draw);
+    for(let i=0;i<6;i++){const[x,y]=at(i,58,cy);s+=line(ring(x,y,9),2,C,draw)}}
+   const o=step(.16,.24)*fade;
+   s+=`<g opacity="${o}" font-size="12" fill="${ink}">${line(`M${X-80} 225V240M${X+80} 225V240M${X-80} 236H${X+80}`,1,ink)}<text x="${X}" y="233" text-anchor="middle">Ø160</text>${line(`M${X+41} ${cy-41}L${X+66} 58H${X+100}`,1,ink)}<text x="${X+68}" y="54">6×Ø18</text></g>`}
+  if(h){const top=cy-h;s+=`<ellipse cx="${X}" cy="${cy+12}" rx="92" ry="${92*k}" fill="#000" opacity=".12"/>`+wall(80,top,cy)+oval(X,top,80,"url(#top)")+line(`M${X-76} ${top}a76 ${76*k} 0 0 0 152 0`,1.5,"#fff",'opacity=".8"');
+   for(let i=0;i<6;i++){if(holes*6<=i)break;const[x,y]=at(i,58,top);s+=oval(x,y,9,"#4a2a1c")+line(`M${x-8} ${y+1}a8 ${8*k} 0 0 0 16 0`,2.5,"#c8734a")}
+   if(bh){const t2=top-bh;s+=wall(34,t2,top)+oval(X,t2,34,"url(#top)")+line(`M${X-31} ${t2}a31 ${31*k} 0 0 0 62 0`,1.5,"#fff");
+    if(holes>.05)s+=oval(X,t2,18,"#4a2a1c")+line(`M${X-16} ${t2+2}a16 ${16*k} 0 0 0 32 0`,4,"#c8734a");
+    // keyway in the bore, so the final turn is easy to see
+    if(holes>.05){const c=Math.cos(turn-Math.PI/2),n=Math.sin(turn-Math.PI/2);s+=`<polygon points="${[[15,-5],[25,-5],[25,5],[15,5]].map(([u,v])=>`${X+u*c-v*n},${t2+(u*n+v*c)*k}`).join(" ")}" fill="#4a2a1c"/>`}}}
+  // feature tree, as in a CAD package
+  const tree=[["Sketch1",0],["Extrude1",.42],["Boss",.55],["Hole x6",.68],["Render",.82]];
+  s+=tree.filter(f=>p>=f[1]).map((f,i,l)=>`<text x="10" y="${24+i*17}" font-size="12" fill="${i===l.length-1?"#e8561f":ink}" font-weight="${i===l.length-1?700:400}">▸ ${f[0]}</text>`).join("");
+  const label=p<.28?"2D sketch with dimensions":p<.42?"Switching to 3D view":p<.55?"Extrude  10 mm":p<.68?"Extrude boss  15 mm":p<.82?"Circular pattern: 6 holes":"3D model complete";
+  return s+`<text x="40" y="262" font-size="13" fill="${ink}">${label}</text>`}];
+// drag (mouse or finger) to turn every animation; the slideshow waits meanwhile.
+// Every scene is a 3D model, so it turns properly.
+const orbit={turn:0,tilt:0};let drag=null,held=0;
+stage.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);stage.style.cursor="grabbing"});
+stage.addEventListener("pointermove",e=>{if(!drag)return;orbit.turn-=(e.clientX-drag[0])*.02;orbit.tilt=Math.max(-.3,Math.min(.5,orbit.tilt+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]});
+for(const t of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(t,()=>{if(drag){drag=null;held=performance.now();stage.style.cursor="grab"}});
+let scene=0,t0=performance.now();const still2=matchMedia("(prefers-reduced-motion: reduce)");
+function pick(i){scene=i;t0=performance.now();orbit.turn=orbit.tilt=held=0;stage.style.cursor="grab";stage.style.touchAction="pan-y";tabs.forEach((b,k)=>b.setAttribute("aria-pressed",k===i))}
+tabs.forEach(b=>b.onclick=()=>pick(+b.dataset.s));
+function play(t){let e=t-t0;if(drag||(held&&t-held<5000)){t0=t-Math.min(e,5500);e=t-t0}if(e>7000&&!still2.matches){pick((scene+1)%scenes.length);e=0}
+ stage.innerHTML=scenes[scene](still2.matches?1:clamp(e/5500));requestAnimationFrame(play)}
+pick(0);requestAnimationFrame(play);
+
+// evenly spaced dot-paper grid; dots move aside from the mouse or finger
+const cv=document.getElementById("dots"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)");
+const GAP=28;let W,H,dots=[],mx=-999,my=-999;
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+ dots=[];for(let y=GAP/2;y<H;y+=GAP)for(let x=GAP/2;x<W;x+=GAP)dots.push({x,y,ox:0,oy:0})}
+function frame(){cx.clearRect(0,0,W,H);
+ for(const d of dots){let tx=0,ty=0;
+  if(!still.matches){const dx=d.x-mx,dy=d.y-my,l=Math.hypot(dx,dy);if(l<110&&l>0){const f=(110-l)*.4;tx=dx/l*f;ty=dy/l*f}}
+  d.ox+=(tx-d.ox)*.12;d.oy+=(ty-d.oy)*.12;
+  cx.fillStyle="rgba(232,86,31,"+(Math.hypot(d.ox,d.oy)>3?.7:.3)+")";
+  cx.beginPath();cx.arc(d.x+d.ox,d.y+d.oy,1.6,0,7);cx.fill()}
+ requestAnimationFrame(frame)}
+addEventListener("resize",size);
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});
+for(const t of ["pointerup","pointercancel"])addEventListener(t,e=>{if(e.pointerType!=="mouse")mx=my=-999});
+document.documentElement.addEventListener("mouseleave",()=>{mx=my=-999});
+size();frame();
+// profile details for search engines, taken from the same content as the page
+{const S=window.SITE,L=S.links,at=p=>new URL(p,location.href).href;
+document.head.append(Object.assign(document.createElement("script"),{type:"application/ld+json",textContent:JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage",mainEntity:{"@type":"Person",name:S.hero.name,url:at(""),image:at(S.about.image),jobTitle:S.experience[0]?.role,worksFor:{"@type":"CollegeOrUniversity",name:S.experience[0]?.place},alumniOf:S.education.map(e=>({"@type":"EducationalOrganization",name:e.college})),knowsAbout:S.research.interests,sameAs:[L.linkedin,L.orcid,L.credly,L.youtubeTamil,L.youtubeEnglish,L.udemy,L.website].filter(Boolean)}})}))}
+</script>
+</body>
+</html>

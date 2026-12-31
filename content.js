@@ -13,17 +13,20 @@ window.SITE={
   {
    "number": "20",
    "suffix": "+",
-   "label": "years of teaching"
+   "label": "years of teaching",
+   "show": true
   },
   {
    "number": "8",
    "suffix": "",
-   "label": "research publications"
+   "label": "research publications",
+   "show": true
   },
   {
    "number": "2",
    "suffix": "",
-   "label": "books"
+   "label": "books",
+   "show": true
   }
  ],
  "publications": {
@@ -301,25 +304,74 @@ window.SITE={
  },
  "projects": [
   {
-   "title": "3D photogrammetric test rig"
+   "show": true,
+   "title": "3D photogrammetric test rig",
+   "role": "",
+   "funder": "",
+   "period": "",
+   "description": "",
+   "web": "",
+   "photos": []
   },
   {
-   "title": "Shredder machine"
+   "show": true,
+   "title": "Shredder machine",
+   "role": "",
+   "funder": "",
+   "period": "",
+   "description": "",
+   "web": "",
+   "photos": []
   },
   {
-   "title": "Friction stir welding on a conventional milling machine"
+   "show": true,
+   "title": "Friction stir welding on a conventional milling machine",
+   "role": "",
+   "funder": "",
+   "period": "",
+   "description": "",
+   "web": "",
+   "photos": []
   },
   {
-   "title": "Homemade washing machine"
+   "show": true,
+   "title": "Homemade washing machine",
+   "role": "",
+   "funder": "",
+   "period": "",
+   "description": "",
+   "web": "",
+   "photos": []
   },
   {
-   "title": "Table fan converted into an air conditioner"
+   "show": true,
+   "title": "Table fan converted into an air conditioner",
+   "role": "",
+   "funder": "",
+   "period": "",
+   "description": "",
+   "web": "",
+   "photos": []
   },
   {
-   "title": "Eco-friendly water cooler"
+   "show": true,
+   "title": "Eco-friendly water cooler",
+   "role": "",
+   "funder": "",
+   "period": "",
+   "description": "",
+   "web": "",
+   "photos": []
   },
   {
-   "title": "Foldable bicycle"
+   "show": true,
+   "title": "Foldable bicycle",
+   "role": "",
+   "funder": "",
+   "period": "",
+   "description": "",
+   "web": "",
+   "photos": []
   }
  ],
  "courses": {
@@ -328,19 +380,23 @@ window.SITE={
  "sections": [
   {
    "title": "Teaching Philosophy",
+   "show": true,
    "paragraphs": [
     "I view engineering education as the process of helping students develop sound conceptual understanding, practical competence, analytical thinking and the confidence to apply knowledge to real engineering situations.",
     "My role as an educator is to make technical ideas accessible, encourage students to ask questions, and guide them towards independent and responsible learning through explanation, demonstration, practice, discussion and project work.",
     "Methods: practical demonstrations, project-based and problem-based learning, software-based teaching, industry-oriented assignments and outcome-based education."
-   ]
+   ],
+   "photos": []
   },
   {
    "title": "Books & Patent",
+   "show": true,
    "paragraphs": [
     "Book: Computer Aided Drafting and Modeling. Sri Krishna Hitech Publication Company Pvt. Ltd. ISBN 978-93-80659-46-6.",
     "Book: Computer Aided Machine Drawing, for the Anna University fourth-semester Mechanical Engineering syllabus.",
     "Patent application: A Method and a Flexible Stand for Measuring Low Strain of a Metal Sheet. Indian Patent Application No. 202241018699, published 8 April 2022."
-   ]
+   ],
+   "photos": []
   }
  ],
  "gallery": {

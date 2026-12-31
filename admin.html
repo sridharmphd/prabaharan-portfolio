@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com https://*.workers.dev">
+<title>Website editor</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fff7f1;color:#2b1a12}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:2px solid #e5561d;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto}
+main{max-width:1100px;margin:auto;padding:16px}
+button,.pick{font:inherit;min-height:40px;padding:6px 14px;border:1px solid #e5561d;border-radius:10px;background:#fff;color:#2b1a12;cursor:pointer;display:inline-flex;align-items:center}
+button.main{background:#e5561d;color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.pick input{display:none}
+details{background:#fff;border:1px solid #f0d5c4;border-radius:12px;padding:8px 12px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;margin:-8px -12px;padding:16px 14px;border-radius:12px}
+summary:hover,summary:focus-visible{background:#ffe9dc}
+details[open]>summary{margin-bottom:6px;background:#ffe9dc}
+label{display:block;font-size:14px;margin:10px 0 2px;color:#8a5a43}
+.part{display:flex;gap:6px;align-items:center;margin:6px 0}
+.part span{margin-right:auto}
+#find{box-sizing:border-box;width:100%;font:inherit;font-size:18px;padding:12px 16px;border:2px solid #e5561d;border-radius:30px}
+input[type=text],input[type=password],textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #d9b8a5;border-radius:8px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0}
+.bar button{min-height:32px;padding:2px 10px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0}
+.photos figure{margin:0;border:1px solid #f0d5c4;border-radius:10px;padding:6px;text-align:center}
+img.th{max-width:100%;height:100px;object-fit:contain;display:block;margin:auto}
+#msg{padding:8px 16px;background:#ffe9dc}
+#msg:empty,[hidden]{display:none!important}
+label.check input{width:auto;margin-right:6px}
+/* main sections as tiles, laid out for a computer screen; an opened one takes the full width */
+#form{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-flow:dense;gap:10px;margin-top:10px}
+#form>details{margin:0;min-width:0}
+#form>details>summary{font-size:16px;line-height:1.3}
+#form>details:not([open])>summary{list-style:none;display:grid;grid-template-columns:46px 1fr;align-content:center;height:100%;box-sizing:border-box;min-height:74px;margin:-8px -12px;padding:8px 14px}
+#form>details:not([open])>summary::-webkit-details-marker{display:none}
+#form>details:not([open])>summary .ic{grid-row:span 2;align-self:center;font-size:30px}
+#form>details[open]{grid-column:1/-1}
+#form>details>summary .ic{margin-right:6px}
+#help{font-size:14px;color:#6b4434;text-align:center;margin:8px 0 0}
+.hint{display:block;font-weight:400;font-size:13px;color:#8a5a43}
+#form>details[open]>summary .hint{display:inline;margin-left:8px}
+</style>
+</head>
+<body>
+<header>
+  <b>✏️ Website editor</b>
+  <a href="index.html" target="_blank">View website</a>
+  <button id="save" class="main" disabled hidden>💾 Save to website</button>
+  <button id="out" hidden>Log out</button>
+</header>
+<div id="msg"></div>
+<main>
+  <section id="login">
+    <details open><summary>🔑 Log in</summary>
+      <label for="token">Paste your GitHub key (token)</label>
+      <input type="password" id="token" autocomplete="off">
+      <p><button id="in" class="main">Log in</button></p>
+      <p style="font-size:14px">Make the key once at github.com → Settings → Developer settings → Fine-grained tokens. Repository access: only <b>prabaharan-portfolio</b>. Permission: <b>Contents: Read and write</b>. Never share this key and do not use it on a public computer.</p>
+    </details>
+  </section>
+  <input type="search" id="find" placeholder="🔍 Search, for example: photos, skills" aria-label="Search the editor" hidden>
+  <p id="help" hidden>Click a box to change it, then press <b>Save to website</b>. The website is public: no passport or phone numbers, nothing confidential.</p>
+  <div id="form"></div>
+</main>
+<script src="content.js"></script>
+<script>
+// address of the Cloudflare login server. Empty: log in with a GitHub token. Set: log in with username and password.
+const SERVER="https://praba-editor.sridhar-mohanasundararajan.workers.dev";
+const REPO="sridharmphd/prabaharan-portfolio",API=SERVER?SERVER+"/repo":"https://api.github.com/repos/"+REPO,KEY=SERVER?"prabaEditorSession":"prabaEditorKey";
+const $=id=>document.getElementById(id);
+let data=window.SITE,dirty=false,token=localStorage.getItem(KEY)||"",base=null;
+const files=new Map(); // path -> {b64,url} waiting to be saved
+
+const say=t=>$("msg").textContent=t;
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e};
+const changed=()=>{dirty=true;$("save").disabled=!token;say(token?"You have changes that are not saved yet.":"Preview only: log in to save.")};
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+
+const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education",research:"Research",order:"Order of the sections on the website",publications:"Publications (journal papers)",papers:"Papers added or corrected by hand",auto:"Get papers from ORCID automatically",hide:"Hide this paper",authors:"Authors (empty = automatic)",citations:"Citations (empty = automatic)",journal:"Journal (empty = automatic)",link:"Link or DOI",year:"Year",projects:"Projects",role:"Your role",funder:"Funded by",period:"Period (for example Jan 2027 – Jan 2028)",web:"Web page (optional)",sections:"New sections",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
+  folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV / resume file (PDF)"};
+const label=k=>NAMES[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
+// what a new entry looks like, by list name
+const NEW={numbers:{number:"",suffix:"",label:"",show:true},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{show:false,title:"",role:"",funder:"",period:"",description:"",web:"",photos:[]},papers:{title:"",year:"",authors:"",journal:"",link:"",citations:"",hide:false},sections:{title:"",show:true,paragraphs:[""],photos:[]},folders:{title:"",photos:[]}};
+// lists where a new entry goes first
+const FIRST=new Set(["experience","education","projects","papers"]);
+
+const src=p=>files.has(p)?files.get(p).url:p;
+const toB64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+let n=0;
+async function addImage(file,keepPng){
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"}),k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=el("canvas",{width:Math.round(bmp.width*k),height:Math.round(bmp.height*k)}),g=c.getContext("2d");
+  const png=keepPng&&file.type==="image/png";
+  if(!png){g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height)}
+  g.drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(ok=>c.toBlob(ok,png?"image/png":"image/jpeg",.85));
+  const path=`images/u-${Date.now()}-${++n}.${png?"png":"jpg"}`;
+  files.set(path,{b64:await toB64(blob),url:URL.createObjectURL(blob)});
+  return path;
+}
+const picker=(text,accept,multiple,done)=>{
+  const input=el("input",{type:"file",accept,multiple});
+  input.onchange=async()=>{try{await done([...input.files])}catch(e){say("Could not read that file. Use a JPG or PNG photo.")}};
+  return el("label",{className:"pick"},text,input);
+};
+const moveButtons=(arr,i)=>{
+  const go=(text,title,fn,off)=>el("button",{type:"button",textContent:text,title,disabled:off,onclick:()=>{fn();changed();draw()}});
+  return el("div",{className:"bar"},
+    go("↑","Move earlier",()=>[arr[i-1],arr[i]]=[arr[i],arr[i-1]],i===0),
+    go("↓","Move later",()=>[arr[i+1],arr[i]]=[arr[i],arr[i+1]],i===arr.length-1),
+    go("✕","Remove",()=>arr.splice(i,1),false));
+};
+const open=new Set();
+// one short line of help shown on each main box
+const HINTS={order:"Move sections up or down",gallery:"Add or remove photos",about:"Paragraphs about you",hero:"Name and headline",experience:"Your jobs",education:"Degrees",projects:"Details, photos, then tick Show",sections:"Make a new section",skills:"Software and machines",certifications:"Certificates",research:"Research interests",publications:"Auto from ORCID; edit here",courses:"Your courses",contact:"Contact details",links:"YouTube, LinkedIn, ORCID",numbers:"Numbers at the top",youtube:"Subscriber boxes",headings:"Headings and small texts"};
+// a different picture for each main section, so they are easy to tell apart
+const ICONS={gallery:"🖼️",about:"👤",order:"↕️",publications:"📄",hero:"🏠",experience:"💼",education:"🎓",projects:"🛠️",sections:"➕",skills:"⚙️",certifications:"📜",research:"🔬",courses:"📚",contact:"✉️",links:"🔗",numbers:"🔢",scholar:"📊",youtube:"▶️",headings:"🔤",skillsHint:"💡",footer:"🔻"};
+function box(id,title,...kids){
+  const d=el("details",{open:open.has(id)},el("summary",{},ICONS[id]?el("span",{className:"ic",textContent:ICONS[id]}):null,title,HINTS[id]?el("span",{className:"hint",textContent:HINTS[id]}):null),...kids);
+  d.dataset.id=id;
+  d.ontoggle=()=>d.open?open.add(id):open.delete(id);
+  return d;
+}
+function photoList(arr,key,id){
+  const grid=el("div",{className:"photos"});
+  arr.forEach((p,i)=>{
+    const star=key==="photos"&&!data.gallery.highlights.includes(p)
+      ?el("button",{type:"button",textContent:"★ Top",title:"Also show in the top slideshow",onclick:()=>{data.gallery.highlights.unshift(p);changed();draw()}}):null;
+    grid.append(el("figure",{},el("img",{className:"th",src:src(p),alt:""}),moveButtons(arr,i),star));
+  });
+  return box(id,`📷 ${label(key)} (${arr.length})`,picker("➕ Add photos","image/*",true,async list=>{for(const f of list)arr.push(await addImage(f));open.add(id);changed();draw()}),grid);
+}
+// the sections of the website, in the order they are shown
+const PARTS={about:"About me",exp:"Experience",edu:"Education",projects:"Research and Publications",skills:"Skills",certs:"Certifications",work:"Projects",courses:"Courses",gallery:"Gallery",extra:"New sections",contact:"Contact"};
+function orderList(arr,id){
+  const rows=arr.map((part,i)=>{
+    const [up,down]=moveButtons(arr,i).children; // no remove button: a section is only moved
+    return el("div",{className:"part"},el("span",{textContent:(i+1)+". "+(PARTS[part]||part)}),up,down);
+  });
+  return box(id,label("order"),...rows);
+}
+function field(obj,key,id){
+  if(key==="order")return orderList(obj[key],id);
+  const v=obj[key];
+  if(Array.isArray(v)){
+    if(key==="photos"||key==="highlights")return photoList(v,key,id);
+    const rows=v.map((item,i)=>{
+      if(typeof item==="string")return el("div",{},text(v,i,""),moveButtons(v,i));
+      const title=item.title||item.role||item.name||item.degree||item.label||"(new)";
+      return box(id+"."+i,title,moveButtons(v,i),...Object.keys(item).map(k=>field(item,k,id+"."+i+"."+k)));
+    });
+    const add=el("button",{type:"button",textContent:key==="folders"?"➕ New folder":key==="sections"?"➕ New section":"➕ Add",onclick:()=>{
+      const item=structuredClone(NEW[key]??""),at=FIRST.has(key)?0:v.length;
+      v.splice(at,0,item);open.add(id);open.add(id+"."+at);changed();draw()}});
+    return box(id,`${label(key)} (${v.length})`,...(FIRST.has(key)?[add,...rows]:[...rows,add]));
+  }
+  if(v&&typeof v==="object")return box(id,label(key),...Object.keys(v).map(k=>field(v,k,id+"."+k)));
+  if(key==="image"||key==="logo"){
+    const pick=picker("📷 Choose picture","image/*",false,async l=>{obj[key]=await addImage(l[0],true);changed();draw()});
+    return el("div",{},el("label",{textContent:label(key)}),v?el("img",{className:"th",src:src(v),alt:""}):null,pick);
+  }
+  if(key==="cv")return el("span",{hidden:true}); // no CV download on this site
+  if(typeof v==="boolean"){
+    const c=el("input",{type:"checkbox",checked:v,onchange:()=>{obj[key]=c.checked;changed()}});
+    return el("label",{className:"check"},c," "+label(key));
+  }
+  return text(obj,key,label(key));
+}
+function text(obj,key,caption){
+  const v=String(obj[key]),long=v.length>60;
+  const input=el(long?"textarea":"input",long?{rows:Math.min(8,Math.ceil(v.length/70)+1)}:{type:"text"});
+  input.value=v;input.oninput=()=>{obj[key]=input.value;changed()};
+  return caption?el("label",{},caption,input):input;
+}
+// search: show only the boxes that contain the words, and open them; clearing closes what search opened
+function filter(){
+  const q=$("find").value.trim().toLowerCase();
+  const has=t=>t.toLowerCase().includes(q);
+  const match=c=>has(c.textContent)||[c,...c.querySelectorAll("input,textarea")].some(i=>(i.type==="text"||i.type==="textarea")&&has(i.value));
+  const walk=(d,all)=>{
+    if(d.tagName!=="DETAILS"){const m=!q||match(d);d.hidden=!(m||all);return m&&!!q}
+    const titled=!!q&&has(d.firstElementChild.textContent);
+    let inside=false,own=false;
+    for(const c of d.children){
+      if(c.tagName==="SUMMARY")continue;
+      if(c.tagName==="DETAILS"){if(walk(c,all||titled))inside=true;continue}
+      const m=!!q&&match(c);
+      c.hidden=!!q&&!m&&!titled&&!all; // inside an opened box, show just the matching fields
+      if(m)own=true;
+    }
+    const hit=!q||titled||inside||own;
+    d.hidden=!(hit||all);
+    const want=!!q&&(inside||own);
+    if(want&&!d.open){d.open=true;d.dataset.found="1"}
+    else if(!want&&d.dataset.found){d.open=false;delete d.dataset.found}
+    return hit&&!!q;
+  };
+  for(const d of $("form").children)walk(d,false);
+}
+$("find").oninput=filter;
+function draw(){
+  $("find").hidden=$("help").hidden=!base;
+  if(!base)return $("form").replaceChildren(); // the editor appears only after login
+  const y=scrollY;
+  data.sections??=[];
+  data.order=[...new Set([...(data.order||[]),...Object.keys(PARTS)])].filter(p=>p in PARTS);
+  const order=["order","hero","about","experience","education","research","publications","projects","skills","certifications","courses","gallery","contact","links","numbers","youtube","headings","sections"];
+  $("form").replaceChildren(...order.filter(k=>k in data).map(k=>field(data,k,k)));
+  // the two small texts live inside "Section titles", so no loose fields sit under the tiles
+  $("form").querySelector(":scope>[data-id=headings]")?.append(...["skillsHint","footer"].filter(k=>k in data).map(k=>field(data,k,k)));
+  filter();
+  scrollTo(0,y);
+}
+
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json",...opt.headers}});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+const explain=e=>({401:SERVER?"Wrong username or password, or your login has ended.":"The key is wrong or expired.",403:"This key is not allowed to change the website. Check its permission.",404:"This key cannot see the website files. Check its repository access.",422:"The website changed somewhere else. Reload this page and try again."})[e.message]||"No connection to GitHub. Try again.";
+const parse=t=>JSON.parse(t.slice(t.indexOf("=")+1).trim().replace(/;$/,""));
+
+async function login(){
+  say("Loading the latest website…");
+  try{
+    const head=(await gh("/git/ref/heads/main")).object.sha;
+    const r=await fetch(`${API}/contents/content.js?ref=${head}`,{cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github.raw+json"}});
+    if(!r.ok)throw new Error(r.status);
+    data=parse(await r.text());base=head;
+    localStorage.setItem(KEY,token);
+    $("login").hidden=true;$("out").hidden=$("save").hidden=false;dirty=false;files.clear();$("save").disabled=true;say("Logged in. Change anything, then press Save.");draw();
+  }catch(e){token="";if(e.message==="401")localStorage.removeItem(KEY);say(explain(e))}
+}
+async function save(){
+  if(!confirm("Save these changes to your public website?"))return;
+  $("save").disabled=true;say("Saving… please keep this page open.");
+  try{
+    const json=JSON.stringify(data,null,1),tree=[{path:"content.js",mode:"100644",type:"blob",content:"window.SITE="+json+";\n"}];
+    for(const[path,f]of files){
+      if(!json.includes(JSON.stringify(path)))continue; // added and then removed
+      const blob=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content:f.b64,encoding:"base64"})});
+      tree.push({path,mode:"100644",type:"blob",sha:blob.sha});
+    }
+    // GitHub's own count updates may have added commits; that is fine while the content itself is unchanged
+    const head=(await gh("/git/ref/heads/main")).object.sha,sha=async ref=>(await gh("/contents/content.js?ref="+ref)).sha;
+    if(head!==base){if(await sha(head)!==await sha(base))throw new Error("422");base=head}
+    const parent=await gh("/git/commits/"+base);
+    const t=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:parent.tree.sha,tree})});
+    const c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:"Edit website from the editor",tree:t.sha,parents:[base]})});
+    // not forced: fails if something else changed the website since it was loaded
+    await gh("/git/refs/heads/main",{method:"PATCH",body:JSON.stringify({sha:c.sha})});
+    base=c.sha;dirty=false;say("Saved ✔ The website updates in a few minutes.");
+  }catch(e){$("save").disabled=false;say("Not saved. "+explain(e));if(SERVER&&e.message==="401"){token="";localStorage.removeItem(KEY);$("login").hidden=false}}
+}
+if(SERVER){
+  // a real form, so the browser can remember the username and password
+  $("login").innerHTML=`<details open><summary>🔑 Log in</summary><form id="f"><label for="user">Username</label><input type="text" id="user" autocomplete="username" required><label for="pass">Password</label><input type="password" id="pass" autocomplete="current-password" required><p><button class="main">Log in</button></p></form></details>`;
+  $("f").onsubmit=async e=>{
+    e.preventDefault();say("Logging in…");
+    try{
+      const r=await fetch(SERVER+"/login",{method:"POST",body:JSON.stringify({user:$("user").value.trim(),password:$("pass").value})});
+      if(!r.ok)throw new Error(r.status);
+      token=(await r.json()).token;$("pass").value="";
+      // logging in again after a session ended keeps the unsaved changes
+      if(dirty&&base){localStorage.setItem(KEY,token);$("login").hidden=true;$("save").disabled=false;say("Logged in. Press Save.");return}
+      if(dirty&&!confirm("Logging in loads the live website and drops your preview changes. Continue?")){token="";return}
+      login();
+    }catch(err){say(explain(err))}
+  };
+}else $("in").onclick=()=>{token=$("token").value.trim();$("token").value="";if(!token)return;if(dirty&&!confirm("Logging in loads the live website and drops your preview changes. Continue?"))return;login()};
+$("out").onclick=()=>{if(dirty&&!confirm("Unsaved changes will be lost. Log out?"))return;dirty=false;localStorage.removeItem(KEY);location.reload()};
+$("save").onclick=save;
+draw();
+if(SERVER)localStorage.removeItem("prabaEditorKey"); // an old GitHub token is no longer needed in this browser
+if(token)login();else say("Log in to edit the website.");
+</script>
+</body>
+</html>
